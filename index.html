@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Anas | Birthday Celebration</title>
+
+<meta name="description"
+content="Alhamdulillah for another beautiful year.">
+
+<!-- WEBSITE FAVICON -->
+
+<link
+    rel="icon"
+    type="image/png"
+    href="https://ainglobaltech.com/wp-content/uploads/2026/12/Happy-Birthday-to-me.png"
+>
+
+<!-- WHATSAPP / SOCIAL MEDIA PREVIEW -->
+
+<meta property="og:type" content="website">
+
+<meta
+    property="og:title"
+    content="Anas | Birthday Celebration"
+>
+
+<meta
+    property="og:description"
+    content="Alhamdulillah for yesterday, Bismillah for tomorrow."
+>
+
+<meta
+    property="og:image"
+    content="https://ainglobaltech.com/wp-content/uploads/2026/12/Happy-Birthday-to-me.png"
+>
+
+<meta
+    property="og:image:secure_url"
+    content="https://ainglobaltech.com/wp-content/uploads/2026/12/Happy-Birthday-to-me.png"
+>
+
+<meta
+    property="og:image:type"
+    content="image/png"
+>
+
+<meta
+    property="og:site_name"
+    content="Anas Birthday Celebration"
+>
+
+<style>
+
+/* GENERAL SETTINGS */
+
+:root {
+    --gold: #f8d58a;
+    --cream: #fff5e2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 16px;
+
+    display: grid;
+    place-items: center;
+
+    overflow-x: hidden;
+
+    background: radial-gradient(
+        ellipse at top,
+        #23455d,
+        #091a2c 70%
+    );
+
+    color: var(--cream);
+
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+/* MAIN PANEL */
+
+.panel {
+    width: min(100%, 720px);
+
+    padding: clamp(25px, 5vw, 45px) 18px;
+
+    border: 1px solid #f8d58a66;
+    border-radius: 28px;
+
+    background: #ffffff0b;
+
+    box-shadow: 0 20px 60px #0007;
+}
+
+/* HEADINGS */
+
+.kicker {
+    font: 700 12px Arial, sans-serif;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: var(--gold);
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 76px);
+    font-weight: 400;
+    line-height: 1.1;
+
+    color: var(--gold);
+
+    margin: 22px 0;
+}
+
+.subtitle {
+    font-size: clamp(17px, 3vw, 23px);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* ISLAMIC TAGLINE */
+
+.tagline {
+    font: italic clamp(17px, 3vw, 22px)/1.7
+          Georgia, serif;
+
+    color: var(--gold);
+
+    margin: 25px auto;
+}
+
+/* COUNTDOWN TIMER */
+
+.clock {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 8px;
+
+    max-width: 520px;
+    margin: 28px auto;
+}
+
+.tile {
+    padding: 16px 3px;
+
+    border: 1px solid #ffffff30;
+    border-radius: 15px;
+
+    background: #ffffff12;
+}
+
+.tile strong {
+    display: block;
+
+    font: 700 clamp(25px, 6vw, 46px)
+          Arial, sans-serif;
+
+    color: var(--gold);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.tile span {
+    font: 700 10px Arial, sans-serif;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* TEXT */
+
+.note,
+.wish {
+    font: 16px/1.8 Arial, sans-serif;
+
+    color: #e7dece;
+
+    max-width: 570px;
+    margin: 20px auto;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    border-radius: 40px;
+
+    background: var(--gold);
+    color: #17283c;
+
+    font: 700 15px Arial, sans-serif;
+
+    padding: 15px 28px;
+
+    cursor: pointer;
+    margin: 14px;
+}
+
+button:hover {
+    background: #fff1c8;
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+/* SCREEN VISIBILITY */
+
+.hidden {
+    display: none !important;
+}
+
+/* ANIMATED CAKE */
+
+.cake {
+    font-size: 90px;
+
+    animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+
+    z-index: 10;
+    pointer-events: none;
+
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform:
+            translate(var(--drift), 110vh)
+            rotate(var(--rotation));
+
+        opacity: 0;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 400px) {
+
+    .panel {
+        padding: 25px 10px;
+    }
+
+    .clock {
+        gap: 4px;
+    }
+
+    .tile {
+        padding: 12px 2px;
+    }
+
+    .tile span {
+        font-size: 9px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cake {
+        animation: none;
+    }
+
+    .confetti {
+        animation-duration: 0.1s !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="panel">
+
+<!-- SCREEN 1: BIRTHDAY COUNTDOWN -->
+
+<section
+    id="countdownScreen"
+    aria-label="Birthday countdown"
+>
+
+    <div class="kicker">
+        A Special Moment Awaits
+    </div>
+
+    <h1>
+        Almost Time<br>
+        to Celebrate
+    </h1>
+
+    <p class="subtitle">
+        Anas's birthday is just around the corner
+    </p>
+
+    <p class="tagline">
+        🌙 Alhamdulillah for yesterday,<br>
+        Bismillah for tomorrow.
+    </p>
+
+    <!-- COUNTDOWN -->
+
+    <div
+        class="clock"
+        role="timer"
+        aria-label="Time remaining"
+    >
+
+        <div class="tile">
+            <strong id="days">00</strong>
+            <span>Days</span>
+        </div>
+
+        <div class="tile">
+            <strong id="hours">00</strong>
+            <span>Hours</span>
+        </div>
+
+        <div class="tile">
+            <strong id="minutes">00</strong>
+            <span>Minutes</span>
+        </div>
+
+        <div class="tile">
+            <strong id="seconds">00</strong>
+            <span>Seconds</span>
+        </div>
+
+    </div>
+
+    <p
+        class="note"
+        id="countdownNote"
+    >
+        Birthday Countdown · 24 December 2026
+    </p>
+
+    <button
+        id="previewButton"
+        type="button"
+    >
+        ✨ Preview the Surprise
+    </button>
+
+</section>
+
+
+<!-- SCREEN 2: BIRTHDAY CELEBRATION -->
+
+<section
+    id="celebrationScreen"
+    class="hidden"
+    aria-label="Birthday celebration"
+>
+
+    <div class="kicker">
+        The Moment Is Here
+    </div>
+
+    <h1>
+        Happy Birthday,<br>
+        Anas!
+    </h1>
+
+    <div
+        class="cake"
+        aria-hidden="true"
+    >
+        🎂
+    </div>
+
+    <p class="tagline">
+        Alhamdulillah for another beautiful year.
+    </p>
+
+    <p class="wish">
+        May Allah bless my life with peace,
+        good health, happiness, and success
+        in this world and the Hereafter.
+
+        <br><br>
+
+        Ameen! 🤲
+    </p>
+
+    <p class="subtitle">
+        Make a wish. This is your moment. ✨
+    </p>
+
+    <button
+        id="celebrateButton"
+        type="button"
+    >
+        🎊 Celebrate Again
+    </button>
+
+</section>
+
+</main>
+
+
+<script>
+
+"use strict";
+
+/* BIRTHDAY DATE */
+
+const birthday = new Date(
+    2026,
+    11,
+    24,
+    0,
+    0,
+    0
+);
+
+/*
+If the birthday date has already passed,
+show a 10-second preview countdown.
+*/
+
+const past =
+    Date.now() >= birthday.getTime();
+
+const target = past
+    ? new Date(Date.now() + 10000)
+    : birthday;
+
+/* SCREEN ELEMENTS */
+
+const first =
+    document.getElementById("countdownScreen");
+
+const second =
+    document.getElementById("celebrationScreen");
+
+let started = false;
+let timer;
+
+/* COUNTDOWN NOTE */
+
+if (past) {
+    document.getElementById(
+        "countdownNote"
+    ).textContent =
+        "Birthday Celebration Preview · 10-Second Countdown";
+}
+
+/* CONFETTI FUNCTION */
+
+function confetti(n = 180) {
+
+    const colors = [
+        "#f8d58a",
+        "#ffffff",
+        "#86b6ce",
+        "#f0a9b7",
+        "#b5d9c2"
+    ];
+
+    for (let i = 0; i < n; i++) {
+
+        const p = document.createElement("span");
+
+        p.className = "confetti";
+
+        const size =
+            5 + Math.random() * 8;
+
+        p.style.cssText = `
+
+            left: ${Math.random() * 100}vw;
+
+            width: ${size}px;
+
+            height: ${size * 1.5}px;
+
+            background:
+                ${colors[
+                    Math.floor(
+                        Math.random() * colors.length
+                    )
+                ]};
+
+            --drift:
+                ${Math.random() * 260 - 130}px;
+
+            --rotation:
+                ${Math.random() * 1200}deg;
+
+            animation-duration:
+                ${2.5 + Math.random() * 3}s;
+
+        `;
+
+        document.body.appendChild(p);
+
+        setTimeout(() => {
+            p.remove();
+        }, 6000);
+    }
+}
+
+/* SHOW CELEBRATION */
+
+function reveal() {
+
+    if (started) return;
+
+    started = true;
+
+    clearInterval(timer);
+
+    first.classList.add("hidden");
+
+    second.classList.remove("hidden");
+
+    confetti(200);
+}
+
+/* UPDATE COUNTDOWN */
+
+function update() {
+
+    if (started) return;
+
+    const ms = Math.max(
+        0,
+        target.getTime() - Date.now()
+    );
+
+    const s = Math.ceil(ms / 1000);
+
+    const values = [
+        Math.floor(s / 86400),
+        Math.floor((s % 86400) / 3600),
+        Math.floor((s % 3600) / 60),
+        s % 60
+    ];
+
+    const ids = [
+        "days",
+        "hours",
+        "minutes",
+        "seconds"
+    ];
+
+    ids.forEach((id, i) => {
+
+        document.getElementById(id).textContent =
+            String(values[i]).padStart(2, "0");
+
+    });
+
+    if (ms <= 0) {
+        reveal();
+    }
+}
+
+/* BUTTON EVENTS */
+
+document
+    .getElementById("previewButton")
+    .addEventListener("click", reveal);
+
+document
+    .getElementById("celebrateButton")
+    .addEventListener("click", () => {
+        confetti(200);
+    });
+
+/* START COUNTDOWN */
+
+timer = setInterval(update, 1000);
+
+update();
+
+</script>
+
+</body>
+</html>
